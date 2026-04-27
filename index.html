@@ -1,0 +1,348 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>许欢欣 - 求职简历</title>
+    <style>
+        /* === 基础与重置配置 === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* 字体设置：采用现代黑体，保证屏幕与打印的清晰度 */
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #333333;
+            line-height: 1.4; /* 微调行高，节省垂直空间 */
+            font-size: 10pt; /* 微调基础字号，使其更紧凑且保持可读性 */
+        }
+
+        /* === 页面尺寸与边距配置 === */
+        .page {
+            width: 210mm;        /* A4 宽度 */
+            height: 297mm;       /* A4 高度 */
+            padding: 15mm 20mm;  /* 上下 1.5cm，左右 2cm 内边距 */
+            margin: 10mm auto;   /* 浏览器预览时的外边距 */
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            /* 移除可能导致内容拉伸的 flex 布局，采用自然文档流 */
+        }
+
+        /* === 头部与个人信息 === */
+        .header {
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .name {
+            font-size: 22pt;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 6px;
+            letter-spacing: 2px;
+        }
+
+        .contact-info {
+            font-size: 10pt;
+            color: #555555;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* === 照片上传模块配置 === */
+        .photo-upload-container {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20mm;         /* 缩小照片宽度 */
+            height: 28mm;        /* 缩小照片高度 */
+            border: 1px dashed #aaaaaa;
+            background-color: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .photo-upload-container:hover {
+            border-color: #2c3e50;
+        }
+
+        .photo-hint {
+            font-size: 8pt;
+            color: #999999;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        #avatar-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* === 模块通用样式 === */
+        .section {
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 12.5pt;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* === 经历条目样式 === */
+        .item {
+            margin-bottom: 8px;
+        }
+        
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 3px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 10.5pt;
+            color: #222222;
+        }
+
+        .item-subtitle {
+            font-weight: 600;
+            color: #444444;
+            font-size: 10pt;
+        }
+
+        .item-date {
+            font-size: 9.5pt;
+            color: #666666;
+        }
+
+        .item-content {
+            padding-left: 12px;
+        }
+
+        .item-content ul {
+            list-style-type: disc;
+            padding-left: 15px;
+            color: #444444;
+            text-align: justify;
+        }
+
+        .item-content li {
+            margin-bottom: 2px;
+        }
+
+        .skills-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skills-list li {
+            margin-bottom: 3px;
+            text-align: justify;
+        }
+
+        /* === 打印适配设置 === */
+        @media print {
+            body {
+                background: none;
+            }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .photo-upload-container {
+                border: 1px solid #fff; /* 打印时弱化边框 */
+            }
+            .photo-hint {
+                display: none; /* 打印时隐藏上传提示字样 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <header class="header">
+            <div class="name">许欢欣</div>
+            <div class="contact-info">
+                <span>电话：15090083863</span>
+                <span>邮箱：172838654@qq.com</span>
+                <span>年龄：24岁</span>
+                <span>学历：硕士</span>
+            </div>
+            
+            <label class="photo-upload-container" for="file-input">
+                <span class="photo-hint" id="photo-hint">点击上传<br>标准1寸照</span>
+                <img id="avatar-preview" alt="个人证件照">
+                <input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
+            </label>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">个人优势与求职意向</h2>
+            <div class="item-content">
+                <ul class="skills-list">
+                    <li><strong>复合学科背景：</strong>本硕期间成绩优异，师从成秋明院士团队负责多项国家级项目。具备扎实的“地质学+数据算法”交叉学科背景，对智能与数字化技术在传统领域的应用有深入理解与浓厚兴趣。</li>
+                    <li><strong>技术与分析能力：</strong>熟练使用Python（Pytorch框架），掌握RF、SVM、XGBoost、图神经网络（GNN）等智能预测算法，具备出色的数据挖掘、数据分析与信息提取能力。</li>
+                    <li><strong>综合素质：</strong>自我驱动力强，擅长多任务并行与时间管理，具备快速学习新技术及知识迁移的能力。多次参与会务组织与活动策划，拥有良好的沟通表达、团队协作精神及培训组织能力。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">教育背景</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">中国地质大学(北京) | 地质工程 | 硕士</span>
+                    <span class="item-date">2023.09 - 2026.06</span>
+                </div>
+                <div class="item-content">
+                    <p><strong>主修课程：</strong>地质资源富集机理与规律、定量地学与地学信息、地学大数据挖掘与集成的资源预测评价等。</p>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">河南理工大学 | 地球信息科学与技术 | 本科</span>
+                    <span class="item-date">2019.09 - 2023.06</span>
+                </div>
+                <div class="item-content">
+                    <p><strong>主修课程：</strong>地学数据处理与分析、空间数据库、数字图像处理与分析、C#高级语言程序设计等。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">项目经历</h2>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-subtitle">战略性矿产大数据综合信息提取与智能预测方法技术研究 (国家重点研发计划)</span>
+                    <span class="item-date">2023.10 - 至今</span>
+                </div>
+                <div class="item-content">
+                    <ul>
+                        <li>聚焦南岭地区战略性矿产（锂、铜），参与大数据综合信息提取与数字化建模工作。</li>
+                        <li>应用RF、SVM等机器学习算法及图神经网络（GNN）深度学习方法进行智能预测与成矿分析，深入实践数据驱动的系统优化研究。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-subtitle">哈巴河金矿基地地质大数据管理与应用研究</span>
+                    <span class="item-date">2025.04 - 至今</span>
+                </div>
+                <div class="item-content">
+                    <ul>
+                        <li>系统整理基地内多源地球物理与化学勘查数据，进行标准化与规范化处理，构建高质量矿产预测数据集，支持底层数据分析工作。</li>
+                        <li>协助建立成因模型，研发智能矿产预测算法，跟踪并应用行业领先的数据处理技术。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-subtitle">重点成矿区带找矿远景区优选与成果集成</span>
+                    <span class="item-date">2024.02 - 2025.02</span>
+                </div>
+                <div class="item-content">
+                    <ul>
+                        <li>负责班公湖-怒江成矿带系统的数字化建立，提取关键数据因子进行深度数据分析。</li>
+                        <li>利用成矿因子，通过RF、SVM、XGBoost等前沿模型对研究区进行系统预测与评估改进。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">实践经历</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-subtitle">数据建库与信息系统开发实践 | 独立开发者</span>
+                    <span class="item-date">2021.05 - 2021.12</span>
+                </div>
+                <div class="item-content">
+                    <ul>
+                        <li>使用C#语言独立开发大学生学籍管理系统，完成系统、专业、成绩等全业务模块的构建与流程闭环。</li>
+                        <li>基于ArcEngine建立空间数据库管理系统，实现数据的可视化打开、编辑与持久化保存。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-subtitle">组织协调与团队管理实践 | 队长 &amp; 副刊部部长</span>
+                    <span class="item-date">2019.09 - 2023.06</span>
+                </div>
+                <div class="item-content">
+                    <ul>
+                        <li><strong>团队管理与知识分享：</strong>管理通讯社副刊部，定期组织内部技能培训与专业比赛；主导校刊的校对、排版与发行全流程（每期发行量约3000份），保障团队高效协作与产出。</li>
+                        <li><strong>项目执行与效能优化：</strong>担任野外数字地质填图实习队长，负责任务解读与计划制定。合理评估队员特长并进行任务分解，实现团队效能最大化。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">专业技能与荣誉</h2>
+            <div class="item-content">
+                <ul class="skills-list">
+                    <li><strong>办公工具：</strong>熟练使用Word、Excel（精通Vlookup等高级数据分析函数）和PowerPoint等办公软件。</li>
+                    <li><strong>专业工具：</strong>熟练使用ArcGIS、MapGIS、CorelDRAW、CAD等图形与数据处理软件。</li>
+                    <li><strong>语言能力：</strong>英语CET-6，普通话一级乙等，具备优秀的文字撰写与沟通表达能力。</li>
+                    <li><strong>荣誉奖项：</strong>本科及硕士期间共获3次校一等、2次校二等及2次校三等奖学金；获Esri杯GIS大赛中国赛区三等奖（队长，2022）、SuperMap杯GIS大赛二等奖（2022）。</li>
+                </ul>
+            </div>
+        </section>
+        
+        <div style="text-align: center; color: #999999; font-size: 9pt; margin-top: 20px; font-style: italic;">
+            殷切期望能在贵单位工作~
+        </div>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('avatar-preview');
+                    const hint = document.getElementById('photo-hint');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    hint.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+
+</body></html>
